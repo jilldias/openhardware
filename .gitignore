@@ -41,6 +41,7 @@ build/
 *.secrets
 *.local
 *.local.*
+application.properties
 application-local.properties
 application-secrets.properties
 application-credentials.properties
