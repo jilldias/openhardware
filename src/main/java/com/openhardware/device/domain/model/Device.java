@@ -23,11 +23,18 @@ public class Device {
     ) {
         this.id = UUID.randomUUID();
         this.deviceType = deviceType;
-        this.manufacturer = manufacturer;
-        this.model = model;
-        this.description = description;
-        this.serialNumber = serialNumber;
+        this.manufacturer = normalizeOptionalText(manufacturer);        
+        this.model = normalizeOptionalText(model);
+        this.description = normalizeOptionalText(description);
+        this.serialNumber = normalizeOptionalText(serialNumber);
         this.createdAt = Instant.now();
+    }
+
+    private String normalizeOptionalText(String value) {
+    if (value == null || value.isBlank()) {
+        return null;
+        }
+        return value.strip();
     }
 
     public UUID getId() {
@@ -57,4 +64,6 @@ public class Device {
     public Instant getCreatedAt() {
         return createdAt;
     }
+
+    
 }
