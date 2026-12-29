@@ -2,6 +2,7 @@
 package com.openhardware.device.domain.model;
 
 import java.time.Instant;
+import java.util.Objects;
 import java.util.UUID;
 
 public class Device {
@@ -22,7 +23,10 @@ public class Device {
             String serialNumber
     ) {
         this.id = UUID.randomUUID();
-        this.deviceType = deviceType;
+        this.deviceType = Objects.requireNonNull(
+        deviceType,
+        "Device type cannot be null"
+        );
         this.manufacturer = normalizeOptionalText(manufacturer);        
         this.model = normalizeOptionalText(model);
         this.description = normalizeOptionalText(description);
@@ -31,8 +35,8 @@ public class Device {
     }
 
     private String normalizeOptionalText(String value) {
-    if (value == null || value.isBlank()) {
-        return null;
+        if (value == null || value.isBlank()) {
+            return null;
         }
         return value.strip();
     }

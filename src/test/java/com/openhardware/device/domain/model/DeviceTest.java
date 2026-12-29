@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.Test;
 
 class DeviceTest {
@@ -134,5 +135,13 @@ class DeviceTest {
     assertNull(device.getDescription());
     assertNull(device.getSerialNumber());
     }
+
+    @Test
+    void shouldRejectNullDeviceType() {
+    assertThrows(
+            NullPointerException.class,
+            () -> new Device(null, null, null, null, null)
+    );
+}
 
 }
