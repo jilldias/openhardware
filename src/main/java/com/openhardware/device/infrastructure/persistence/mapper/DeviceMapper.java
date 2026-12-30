@@ -1,8 +1,11 @@
 package com.openhardware.device.infrastructure.persistence.mapper;
 
+import org.springframework.stereotype.Component;
+
 import com.openhardware.device.domain.model.Device;
 import com.openhardware.device.infrastructure.persistence.entity.DeviceEntity;
 
+@Component
 public class DeviceMapper {
 
     public DeviceEntity toEntity(Device device) {

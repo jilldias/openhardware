@@ -1,9 +1,12 @@
 package com.openhardware.device.application.usecase;
 
+import org.springframework.stereotype.Service;
+
 import com.openhardware.device.application.command.CreateDeviceCommand;
 import com.openhardware.device.domain.model.Device;
 import com.openhardware.device.domain.repository.DeviceRepository;
 
+@Service
 public class CreateDeviceUseCase {
 
     private final DeviceRepository deviceRepository;
