@@ -48,4 +48,9 @@ public class DevicePersistenceAdapter implements DeviceRepository {
                 .map(deviceMapper::toDomain)
                 .toList();
     }
+
+    @Override
+    public void deleteById(UUID id) {
+        springDataDeviceRepository.deleteById(id);
+    }
 }
