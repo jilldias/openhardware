@@ -9,10 +9,14 @@ import org.springframework.graphql.data.method.annotation.QueryMapping;
 import org.springframework.stereotype.Controller;
 
 import com.openhardware.device.application.command.CreateDeviceCommand;
+import com.openhardware.device.application.command.UpdateDeviceCommand;
 import com.openhardware.device.application.usecase.CreateDeviceUseCase;
 import com.openhardware.device.application.usecase.FindDeviceByIdUseCase;
 import com.openhardware.device.application.usecase.ListDevicesUseCase;
+import com.openhardware.device.application.usecase.UpdateDeviceUseCase;
+import com.openhardware.device.domain.model.Device;
 import com.openhardware.device.infrastructure.graphql.input.CreateDeviceInput;
+import com.openhardware.device.infrastructure.graphql.input.UpdateDeviceInput;
 
 @Controller
 public class DeviceGraphQLController {
@@ -20,15 +24,18 @@ public class DeviceGraphQLController {
     private final CreateDeviceUseCase createDeviceUseCase;
     private final FindDeviceByIdUseCase findDeviceByIdUseCase;
     private final ListDevicesUseCase listDevicesUseCase;
+    private final UpdateDeviceUseCase updateDeviceUseCase;
 
     public DeviceGraphQLController(
             CreateDeviceUseCase createDeviceUseCase,
             FindDeviceByIdUseCase findDeviceByIdUseCase,
-            ListDevicesUseCase listDevicesUseCase
+            ListDevicesUseCase listDevicesUseCase,
+            UpdateDeviceUseCase updateDeviceUseCase
     ) {
         this.createDeviceUseCase = createDeviceUseCase;
         this.findDeviceByIdUseCase = findDeviceByIdUseCase;
         this.listDevicesUseCase = listDevicesUseCase;
+        this.updateDeviceUseCase = updateDeviceUseCase;
     }
 
     @QueryMapping
@@ -64,4 +71,23 @@ public class DeviceGraphQLController {
 
         return DeviceGraphQLResponse.from(device);
     }
+
+    @MutationMapping
+    public DeviceGraphQLResponse updateDevice(
+            @Argument("input") UpdateDeviceInput input
+    ) {
+        UpdateDeviceCommand command = new UpdateDeviceCommand(
+                input.id(),
+                input.deviceType(),
+                input.manufacturer(),
+                input.model(),
+                input.description(),
+                input.serialNumber()
+        );
+
+        Device updatedDevice = updateDeviceUseCase.execute(command);
+
+        return DeviceGraphQLResponse.from(updatedDevice);
+    }
+
 }

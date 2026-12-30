@@ -34,4 +34,14 @@ type Query {
 
 type Mutation {
     createDevice(input: CreateDeviceInput!): Device!
+    updateDevice(input: UpdateDeviceInput!): Device!
+}
+
+input UpdateDeviceInput {
+    id: ID!
+    deviceType: DeviceType!
+    manufacturer: String
+    model: String
+    description: String
+    serialNumber: String
 }
