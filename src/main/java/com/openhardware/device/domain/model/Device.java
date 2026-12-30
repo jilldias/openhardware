@@ -1,4 +1,3 @@
-
 package com.openhardware.device.domain.model;
 
 import java.time.Instant;
@@ -24,14 +23,38 @@ public class Device {
     ) {
         this.id = UUID.randomUUID();
         this.deviceType = Objects.requireNonNull(
-        deviceType,
-        "Device type cannot be null"
+                deviceType,
+                "Device type cannot be null"
         );
-        this.manufacturer = normalizeOptionalText(manufacturer);        
+        this.manufacturer = normalizeOptionalText(manufacturer);
         this.model = normalizeOptionalText(model);
         this.description = normalizeOptionalText(description);
         this.serialNumber = normalizeOptionalText(serialNumber);
         this.createdAt = Instant.now();
+    }
+
+    public Device(
+            UUID id,
+            DeviceType deviceType,
+            String manufacturer,
+            String model,
+            String description,
+            String serialNumber,
+            Instant createdAt
+    ) {
+        this.id = Objects.requireNonNull(id, "Device ID cannot be null");
+        this.deviceType = Objects.requireNonNull(
+                deviceType,
+                "Device type cannot be null"
+        );
+        this.manufacturer = normalizeOptionalText(manufacturer);
+        this.model = normalizeOptionalText(model);
+        this.description = normalizeOptionalText(description);
+        this.serialNumber = normalizeOptionalText(serialNumber);
+        this.createdAt = Objects.requireNonNull(
+                createdAt,
+                "Creation date cannot be null"
+        );
     }
 
     private String normalizeOptionalText(String value) {
@@ -69,5 +92,4 @@ public class Device {
         return createdAt;
     }
 
-    
 }

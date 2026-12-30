@@ -1,3 +1,4 @@
+
 package com.openhardware.device.infrastructure.persistence.entity;
 
 import java.time.Instant;
@@ -40,5 +41,51 @@ public class DeviceEntity {
 
     protected DeviceEntity() {
         // Required by JPA
+    }
+
+    public DeviceEntity(
+            UUID id,
+            DeviceType deviceType,
+            String manufacturer,
+            String model,
+            String description,
+            String serialNumber,
+            Instant createdAt
+    ) {
+        this.id = id;
+        this.deviceType = deviceType;
+        this.manufacturer = manufacturer;
+        this.model = model;
+        this.description = description;
+        this.serialNumber = serialNumber;
+        this.createdAt = createdAt;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public DeviceType getDeviceType() {
+        return deviceType;
+    }
+
+    public String getManufacturer() {
+        return manufacturer;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getSerialNumber() {
+        return serialNumber;
+    }
+
+    public Instant getCreatedAt() {
+        return createdAt;
     }
 }
