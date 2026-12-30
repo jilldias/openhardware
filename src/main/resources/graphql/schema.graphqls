@@ -1,0 +1,36 @@
+
+enum DeviceType {
+    DESKTOP
+    LAPTOP
+    SERVER
+    TABLET
+    SMARTPHONE
+    WORKSTATION
+    OTHER
+}
+
+type Device {
+    id: ID!
+    deviceType: DeviceType!
+    manufacturer: String
+    model: String
+    description: String
+    serialNumber: String
+    createdAt: String!
+}
+
+input CreateDeviceInput {
+    deviceType: DeviceType!
+    manufacturer: String
+    model: String
+    description: String
+    serialNumber: String
+}
+
+type Query {
+    device(id: ID!): Device
+}
+
+type Mutation {
+    createDevice(input: CreateDeviceInput!): Device!
+}
