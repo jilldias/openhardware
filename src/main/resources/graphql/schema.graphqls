@@ -35,6 +35,7 @@ type Query {
 type Mutation {
     createDevice(input: CreateDeviceInput!): Device!
     updateDevice(input: UpdateDeviceInput!): Device!
+    deleteDevice(id: ID!): Boolean!
 }
 
 input UpdateDeviceInput {

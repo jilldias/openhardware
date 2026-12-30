@@ -1,3 +1,4 @@
+
 package com.openhardware.device.infrastructure.graphql;
 
 import java.util.List;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Controller;
 import com.openhardware.device.application.command.CreateDeviceCommand;
 import com.openhardware.device.application.command.UpdateDeviceCommand;
 import com.openhardware.device.application.usecase.CreateDeviceUseCase;
+import com.openhardware.device.application.usecase.DeleteDeviceUseCase;
 import com.openhardware.device.application.usecase.FindDeviceByIdUseCase;
 import com.openhardware.device.application.usecase.ListDevicesUseCase;
 import com.openhardware.device.application.usecase.UpdateDeviceUseCase;
@@ -25,17 +27,20 @@ public class DeviceGraphQLController {
     private final FindDeviceByIdUseCase findDeviceByIdUseCase;
     private final ListDevicesUseCase listDevicesUseCase;
     private final UpdateDeviceUseCase updateDeviceUseCase;
+    private final DeleteDeviceUseCase deleteDeviceUseCase;
 
     public DeviceGraphQLController(
             CreateDeviceUseCase createDeviceUseCase,
             FindDeviceByIdUseCase findDeviceByIdUseCase,
             ListDevicesUseCase listDevicesUseCase,
-            UpdateDeviceUseCase updateDeviceUseCase
+            UpdateDeviceUseCase updateDeviceUseCase,
+            DeleteDeviceUseCase deleteDeviceUseCase
     ) {
         this.createDeviceUseCase = createDeviceUseCase;
         this.findDeviceByIdUseCase = findDeviceByIdUseCase;
         this.listDevicesUseCase = listDevicesUseCase;
         this.updateDeviceUseCase = updateDeviceUseCase;
+        this.deleteDeviceUseCase = deleteDeviceUseCase;
     }
 
     @QueryMapping
@@ -90,4 +95,8 @@ public class DeviceGraphQLController {
         return DeviceGraphQLResponse.from(updatedDevice);
     }
 
+    @MutationMapping
+    public boolean deleteDevice(@Argument("id") String id) {
+        return deleteDeviceUseCase.execute(UUID.fromString(id));
+    }
 }
