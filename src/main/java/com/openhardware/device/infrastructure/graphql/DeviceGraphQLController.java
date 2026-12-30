@@ -1,6 +1,6 @@
-
 package com.openhardware.device.infrastructure.graphql;
 
+import java.util.List;
 import java.util.UUID;
 
 import org.springframework.graphql.data.method.annotation.Argument;
@@ -11,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import com.openhardware.device.application.command.CreateDeviceCommand;
 import com.openhardware.device.application.usecase.CreateDeviceUseCase;
 import com.openhardware.device.application.usecase.FindDeviceByIdUseCase;
+import com.openhardware.device.application.usecase.ListDevicesUseCase;
 import com.openhardware.device.infrastructure.graphql.input.CreateDeviceInput;
 
 @Controller
@@ -18,13 +19,24 @@ public class DeviceGraphQLController {
 
     private final CreateDeviceUseCase createDeviceUseCase;
     private final FindDeviceByIdUseCase findDeviceByIdUseCase;
+    private final ListDevicesUseCase listDevicesUseCase;
 
     public DeviceGraphQLController(
             CreateDeviceUseCase createDeviceUseCase,
-            FindDeviceByIdUseCase findDeviceByIdUseCase
+            FindDeviceByIdUseCase findDeviceByIdUseCase,
+            ListDevicesUseCase listDevicesUseCase
     ) {
         this.createDeviceUseCase = createDeviceUseCase;
         this.findDeviceByIdUseCase = findDeviceByIdUseCase;
+        this.listDevicesUseCase = listDevicesUseCase;
+    }
+
+    @QueryMapping
+    public List<DeviceGraphQLResponse> devices() {
+        return listDevicesUseCase.execute()
+                .stream()
+                .map(DeviceGraphQLResponse::from)
+                .toList();
     }
 
     @QueryMapping
