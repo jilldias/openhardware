@@ -1,6 +1,6 @@
-
 package com.openhardware.device.infrastructure.persistence.adapter;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -39,5 +39,13 @@ public class DevicePersistenceAdapter implements DeviceRepository {
     public Optional<Device> findById(UUID id) {
         return springDataDeviceRepository.findById(id)
                 .map(deviceMapper::toDomain);
+    }
+
+    @Override
+    public List<Device> findAll() {
+        return springDataDeviceRepository.findAll()
+                .stream()
+                .map(deviceMapper::toDomain)
+                .toList();
     }
 }

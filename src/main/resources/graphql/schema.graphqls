@@ -29,6 +29,7 @@ input CreateDeviceInput {
 
 type Query {
     device(id: ID!): Device
+    devices: [Device!]!
 }
 
 type Mutation {
